@@ -1,0 +1,48 @@
+:root {
+  /* Figma v6/v7 Device & OLED Palette */
+  --device-chassis: #dadada;
+  --device-chassis-edge: #c4c4c4;
+  --device-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.3);
+
+  --oled-bg: #000000;
+  --oled-fg: #ffffff;
+  --oled-fg-secondary: #bdbdbd;
+  --oled-fg-muted: #8a8a8a;
+  --oled-fg-disabled: #767676;
+  --oled-fg-dim: #5c5c5c;
+  --oled-tile-bg: #141414;
+  --oled-surface: #171717;
+  --oled-focus-fill: #1a1a1a;
+  --oled-border: #2e2e2e;
+  --oled-border-dashed: #3a3a3a;
+  --oled-border-outline: #636363;
+  --oled-border-interactive: #636363;
+  --device-silkscreen: #3c3c3c;
+  --oled-hold-dim: rgba(0, 0, 0, 0.86);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Rotary Knob */
+  --knob-body: #1a1a1a;
+  --knob-stroke: #2e2e2e;
+  --knob-tick-minor: #8a8a8a;
+  --knob-tick-major: #bdbdbd;
+  --knob-marker: #5c5c5c;
+
+  /* Exact Figma DeviceFrame Geometry (656x328 base unit) */
+  --device-width: 656px;
+  --device-height: 328px;
+  --device-radius: 24px;
+  --display-x: 28px;
+  --display-y: 28px;
+  --display-width: 480px;
+  --display-height: 272px;
+  --knob-x: 536px;
+  --knob-y: 118px;
+  --knob-size: 92px;
+}
+
+.oled-display {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}

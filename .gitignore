@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+.env
+.env.*
+*.local
+*.tsbuildinfo
+.playwright-mcp
+playwright-report
+test-results
+.vercel
+.DS_Store
+figma-export
+opencode.json
+

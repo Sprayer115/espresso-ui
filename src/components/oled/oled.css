@@ -1,0 +1,497 @@
+.oled-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 480 / 272;
+  overflow: hidden;
+  container-type: inline-size;
+  background: #000;
+}
+
+.oled-display {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 480px;
+  height: 272px;
+  overflow: hidden;
+  transform-origin: top left;
+  background: #000;
+  color: #fff;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-synthesis: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.oled-display *,
+.oled-display *::before,
+.oled-display *::after {
+  box-sizing: border-box;
+}
+
+.oled-screen {
+  position: absolute;
+  inset: 0;
+  width: 480px;
+  height: 272px;
+  overflow: hidden;
+  background: #000;
+}
+
+.oled-status-bar {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 480px;
+  height: 36px;
+  color: #bdbdbd;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1;
+}
+
+.oled-water-status,
+.oled-boiler-status {
+  position: absolute;
+  top: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.oled-water-status { left: 16px; gap: 7px; }
+.oled-boiler-status { right: 16px; gap: 7px; }
+.oled-maintenance-badges { display: flex; align-items: center; gap: 3px; margin-left: 1px; }
+.oled-ready-dot { width: 5px; height: 5px; border-radius: 50%; background: #fff; }
+.oled-temperature-arrow { color: #fff; font-weight: 500; }
+.oled-boiler-eta { color: #bdbdbd; }
+.oled-status-divider { position: absolute; left: 0; top: 34px; width: 480px; height: 1px; background: #2e2e2e; }
+.oled-status-progress {
+  width: 48px;
+  height: 4px;
+  margin-left: 2px;
+  appearance: none;
+  border: 0 solid;
+  border-radius: 3px;
+  overflow: clip;
+  background: #595959;
+}
+.oled-status-progress::-webkit-progress-bar { background: transparent; }
+.oled-status-progress::-webkit-progress-value { border-radius: 3px; background: #fff; }
+.oled-status-progress::-moz-progress-bar { border-radius: 3px; background: #fff; }
+
+.oled-back-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #bdbdbd;
+}
+
+.oled-back-chip.is-focused { border: 1.5px solid #fff; color: #fff; }
+
+.oled-screen-title {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.oled-value-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  color: #8a8a8a;
+  line-height: 1;
+}
+
+.oled-value-row::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: #2e2e2e;
+}
+
+.oled-value-row-label { font-size: 16px; font-weight: 500; letter-spacing: .03em; }
+.oled-value-row-value { display: flex; align-items: baseline; gap: 4px; font-size: 20px; font-weight: 500; }
+.oled-value-row-unit { color: #8a8a8a; font-size: 16px; font-weight: 400; }
+.oled-value-row.is-bright { color: #bdbdbd; }
+.oled-value-row.is-bright .oled-value-row-value { color: #fff; }
+.oled-value-row.is-focus { border-color: #fff; color: #bdbdbd; }
+.oled-value-row.is-focus .oled-value-row-value { color: #fff; }
+.oled-value-row.is-focus::after,
+.oled-value-row.is-edit::after { display: none; }
+.oled-value-row.is-edit { border-color: #fff; background: #fff; color: #000; padding-bottom: 2px; }
+.oled-value-row.is-edit .oled-value-row-unit { color: #5c5c5c; }
+.oled-edit-chevron { color: #5c5c5c; font-size: 20px; font-weight: 400; margin: 0 3px; }
+.oled-edit-range { position: absolute; left: 12px; right: 12px; bottom: 1px; height: 1px; background: #8a8a8a; }
+.oled-edit-range-fill { position: absolute; left: 0; top: 0; height: 1px; background: #000; }
+.oled-edit-range-tick { position: absolute; top: -1px; width: 2px; height: 3px; margin-left: -1px; background: #000; }
+
+.oled-start-button,
+.oled-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #595959;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  line-height: 1;
+}
+
+.oled-start-button { font-size: 20px; font-weight: 600; letter-spacing: 0; }
+.oled-start-button.is-ready { background: #1a1a1a; border-color: #6b6b6b; }
+.oled-start-button.is-focused,
+.oled-button.is-focused { border: 1.5px solid #fff; }
+.oled-start-button.is-locked { color: #bdbdbd; border-color: #8a8a8a; }
+.oled-start-button.is-locked.is-focused { border: 2px solid #fff; background: #1a1a1a; color: #fff; }
+.oled-button.is-disabled { color: #767676; border-color: #595959; }
+
+.oled-progress-track { overflow: hidden; border-radius: 3px; background: #595959; }
+.oled-progress-fill { height: 100%; border-radius: 3px; background: #fff; }
+
+.oled-step-dots { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.oled-step-dot { width: 5px; height: 5px; border: 1px solid #8a8a8a; border-radius: 50%; }
+.oled-step-dot.is-current { width: 8px; height: 8px; border: 0; background: #fff; }
+.oled-step-dot.is-done { border: 0; background: #8a8a8a; }
+
+.oled-toggle-pill {
+  width: 56px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #595959;
+  border-radius: 12px;
+  color: #7a7a7a;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.oled-toggle-pill.is-on { border-color: #8a8a8a; color: #fff; }
+
+.oled-inline-metric { display: flex; align-items: center; white-space: nowrap; color: #bdbdbd; }
+.oled-inline-metric-value { margin-left: 7px; color: #fff; font-size: 20px; font-weight: 500; }
+.oled-inline-metric-target { margin-left: 4px; color: #8a8a8a; font-size: 14px; font-weight: 400; }
+
+.oled-message-icon { position: absolute; left: 212px; top: 76px; color: #fff; }
+.oled-message-title {
+  position: absolute;
+  left: 16px;
+  top: 140px;
+  width: 448px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 24px;
+  text-align: center;
+}
+.oled-message-subtitle {
+  position: absolute;
+  left: 16px;
+  top: 166px;
+  width: 448px;
+  color: #8a8a8a;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Home & standby */
+.oled-home-tile {
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  background: #141414;
+  color: #8a8a8a;
+}
+.oled-home-tile.is-focused { border-color: #fff; color: #fff; }
+.oled-home-tile.is-disabled { border: 1px dashed #595959; background: transparent; color: #7a7a7a; }
+.oled-home-tile.is-disabled svg { color: #8a8a8a; }
+.oled-home-tile.is-disabled.is-focused { border: 1.5px solid #fff; color: #bdbdbd; }
+.oled-home-tile-label {
+  position: absolute;
+  left: 2px;
+  top: 90px;
+  width: 80px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .05em;
+  line-height: 18px;
+  text-align: center;
+}
+.oled-home-context { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; color: #bdbdbd; }
+.oled-home-context-slot { display: flex; align-items: center; justify-content: flex-start; min-width: 0; }
+.oled-home-context-readout { display: flex; align-items: center; gap: 5px; font-size: 18px; font-weight: 500; letter-spacing: .03em; white-space: nowrap; }
+.oled-home-descale-alert { display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #3a3a3a; border-radius: 8px; color: #bdbdbd; font-size: 14px; font-weight: 500; letter-spacing: .05em; }
+.oled-home-descale-alert.is-focused { border: 1.5px solid #fff; color: #fff; }
+.oled-standby-temperature { position: absolute; left: 0; top: 108px; width: 480px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; font-size: 24px; font-weight: 500; }
+.oled-standby-hint { position: absolute; left: 16px; top: 152px; width: 448px; color: #7a7a7a; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-align: center; }
+.oled-standby-descale { position: absolute; left: 16px; bottom: 24px; width: 448px; color: #8a8a8a; font-size: 16px; letter-spacing: .06em; text-align: center; }
+
+/* Brewing */
+.oled-brew-timer { display: flex; align-items: baseline; justify-content: center; white-space: nowrap; color: #fff; }
+.oled-brew-timer > span:first-child { font-size: 64px; font-weight: 500; letter-spacing: -.02em; line-height: 77px; }
+.oled-brew-timer-target { margin-left: 5px; color: #8a8a8a; font-size: 18px; font-weight: 400; }
+.oled-inline-metric small { font-size: inherit; font-weight: inherit; }
+.oled-brew-live:not(.is-done) .oled-inline-metric-value { font-size: 18px; }
+.oled-brew-live:not(.is-done) .oled-inline-metric-target { font-size: 13px; }
+
+/* Shot result */
+.oled-result-grid {
+  display: grid;
+  grid-template-columns: 44px repeat(4, 1fr);
+  align-items: center;
+  row-gap: 10px;
+  column-gap: 4px;
+}
+.oled-result-col-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #262626;
+  color: #8a8a8a;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .06em;
+}
+.oled-result-row-head {
+  color: #7a7a7a;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-align: left;
+}
+.oled-result-row-head.is-actual { color: #bdbdbd; }
+.oled-result-cell {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Steam & Flush */
+.oled-steam-status { display: flex; align-items: center; justify-content: center; color: #bdbdbd; font-size: 18px; font-weight: 500; letter-spacing: .06em; }
+.oled-steam-status.is-ready,
+.oled-steam-status.is-action-focused { color: #fff; }
+.oled-steam-timer { color: #fff; font-size: 28px; font-weight: 500; line-height: 32px; text-align: center; }
+.oled-steam-action-pill { display: flex; align-items: center; justify-content: center; border: 1px solid #595959; border-radius: 8px; background: #141414; color: #bdbdbd; font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+.oled-steam-action-pill.is-focused { border: 1.5px solid #fff; color: #fff; }
+.oled-steam-action-pill.is-disabled { border-style: dashed; background: transparent; color: #7a7a7a; }
+
+/* Settings and dial-in log */
+.oled-settings-screen .oled-screen-title { font-size: 15px; letter-spacing: .06em; }
+.oled-settings-row { display: flex; align-items: center; padding: 0 12px; border: 1.5px solid transparent; border-radius: 8px; color: #bdbdbd; }
+.oled-settings-row.is-focused { border-color: #fff; color: #fff; }
+.oled-settings-text { margin-left: 11px; display: flex; flex-direction: column; justify-content: center; line-height: 1.15; }
+.oled-settings-label { font-size: 14px; font-weight: 600; letter-spacing: .03em; }
+.oled-settings-subtitle { color: #7a7a7a; font-size: 10px; font-weight: 400; letter-spacing: .02em; }
+.oled-settings-row.is-focused .oled-settings-subtitle { color: #a1a1aa; }
+.oled-settings-value { margin-left: auto; display: flex; align-items: center; gap: 5px; color: #fff; font-size: 15px; font-weight: 500; letter-spacing: .02em; }
+.oled-settings-value.is-muted { color: #8a8a8a; font-size: 14px; font-weight: 400; }
+.oled-settings-row > .oled-toggle-pill { margin-left: auto; width: 48px; height: 24px; font-size: 13px; border-radius: 10px; }
+.oled-dial-toggle { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; border: 1.5px solid transparent; border-radius: 8px; color: #bdbdbd; font-size: 15px; font-weight: 500; letter-spacing: .03em; }
+.oled-dial-toggle.is-focused { border-color: #fff; color: #fff; }
+.oled-dial-toggle .oled-toggle-pill { width: 48px; height: 26px; font-size: 13px; }
+.oled-dial-helper { color: #8a8a8a; font-size: 11px; font-weight: 400; letter-spacing: .02em; line-height: 14px; }
+.oled-dial-section-label { color: #bdbdbd; font-size: 12px; font-weight: 600; letter-spacing: .05em; }
+.oled-dial-section-label small { color: #7a7a7a; font-size: 11px; font-weight: 400; letter-spacing: .02em; }
+.oled-bean-presets { display: flex; gap: 8px; }
+.oled-bean-preset { height: 34px; min-width: 0; flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 6px; overflow: hidden; border: 1px solid #595959; border-radius: 8px; color: #8a8a8a; font-size: 12px; white-space: nowrap; }
+.oled-bean-preset span { overflow: hidden; text-overflow: ellipsis; }
+.oled-bean-preset.is-active { border-color: #8a8a8a; background: #171717; color: #fff; }
+.oled-bean-preset.is-focused { border: 1.5px solid #fff; }
+.oled-no-presets { margin: auto; color: #767676; font-size: 16px; }
+.oled-dial-revert { display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid transparent; border-radius: 6px; color: #bdbdbd; font-size: 13px; font-weight: 500; letter-spacing: .03em; }
+.oled-dial-revert > span:last-child { margin-left: auto; color: #8a8a8a; font-size: 11px; }
+.oled-dial-revert.is-focused { border-color: #fff; color: #fff; }
+.oled-dial-revert.is-disabled { color: #7a7a7a; }
+.oled-dial-active-bean { overflow: hidden; color: #8a8a8a; font-size: 13px; font-weight: 500; letter-spacing: .04em; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Maintenance and errors */
+.oled-descale-step .oled-message-title { top: 152px; }
+.oled-descale-duration { top: 164px; }
+.oled-descale-nonblocking { position: absolute; left: 16px; top: 186px; width: 448px; color: #8a8a8a; font-size: 13px; font-weight: 500; line-height: 18px; text-align: center; }
+.oled-descale-step .oled-back-chip { z-index: 1; }
+.oled-descale-countdown { color: #fff; font-size: 32px; font-weight: 500; line-height: 40px; text-align: center; }
+.oled-descale-running-label { position: absolute; left: 16px; top: 216px; width: 448px; color: #8a8a8a; font-size: 13px; font-weight: 500; letter-spacing: .04em; text-align: center; }
+.oled-water-error-icon { position: absolute; left: 212px; top: 76px; width: 56px; height: 56px; color: #fff; }
+.oled-alert-badge { position: absolute; right: -7px; top: -2px; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #fff; color: #000; font-size: 20px; font-weight: 700; }
+.oled-sensor-error-icon { position: absolute; left: 212px; top: 76px; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #fff; border-radius: 50%; color: #fff; font-size: 32px; font-weight: 400; }
+
+/* P3 final boards */
+.oled-status-bar { font-size: 18px; letter-spacing: .04em; }
+.oled-boiler-status { gap: 8px; }
+.oled-status-progress { width: 40px; background: #3a3a3a; }
+.oled-boiler-eta { display: inline-flex; align-items: center; gap: 4px; color: #bdbdbd; font-size: 18px; font-weight: 500; }
+.oled-status-hourglass { color: #bdbdbd; }
+
+.oled-back-chip { gap: 5px; padding: 0 2px; font-size: 11px; font-weight: 500; letter-spacing: .06em; line-height: 1; }
+.oled-back-chip.has-label { justify-content: flex-start; }
+.oled-back-chip.is-focused { background: #1a1a1a; }
+.oled-settings-screen .oled-back-chip,
+.oled-brew-setup .oled-back-chip { padding: 0 2px; }
+.oled-screen-title { font-size: 17px; font-weight: 500; letter-spacing: .03em; }
+.oled-settings-screen .oled-screen-title,
+.oled-brew-setup .oled-screen-title { font-size: 15px; font-weight: 600; letter-spacing: .06em; }
+
+.oled-home-tile { border: 0; border-radius: 0; background: transparent; color: #8a8a8a; }
+.oled-home-key-pad { position: absolute; inset: 0 0 auto 0; width: 84px; height: 102px; border: 1px solid transparent; border-radius: 5px 5px 2px 2px; background: #141414; }
+.oled-home-tile.is-focused { border: 0; color: #fff; }
+.oled-home-tile.is-focused .oled-home-key-pad { background: #1a1a1a; }
+.oled-home-key-light { position: absolute; left: 0; top: 104px; width: 84px; height: 8px; border: 1px solid transparent; border-radius: 2px 2px 5px 5px; background: #2e2e2e; }
+.oled-home-tile.is-focused .oled-home-key-light { background: #fff; }
+.oled-home-tile-label { position: absolute; left: 1px; top: 65px; width: 80px; height: 14px; font-size: 11px; font-weight: 500; letter-spacing: .08em; line-height: 14px; text-align: center; }
+.oled-home-tile.is-focused .oled-home-tile-label { font-weight: 600; }
+.oled-home-tile.is-disabled { border: 0; background: transparent; color: #767676; }
+.oled-home-tile.is-disabled .oled-home-key-pad { border: 1px dashed #3a3a3a; background: transparent; }
+.oled-home-tile.is-disabled .oled-home-key-light { border: 1px dashed #3a3a3a; background: transparent; }
+.oled-home-tile.is-disabled svg { color: inherit; }
+.oled-home-tile.is-disabled.is-focused { border: 0; color: #bdbdbd; }
+.oled-home-tile.is-disabled.is-focused .oled-home-key-pad { border: 1px dashed #636363; background: #141414; }
+.oled-home-tile.is-disabled.is-focused .oled-home-key-light { border: 1.5px solid #fff; background: transparent; }
+.oled-home-context-slot { justify-content: center; }
+.oled-home-context-readout { color: #bdbdbd; font-size: 18px; }
+.oled-home-context-readout svg { color: #8a8a8a; }
+.oled-home-descale-alert { border-color: #636363; font-size: 11.5px; gap: 7px; }
+
+.oled-thermal-strip { border-radius: 8px; background: #141414; }
+.oled-thermal-heading { position: absolute; left: 12px; top: 7px; display: flex; align-items: center; gap: 6px; height: 18px; }
+.oled-thermal-title { color: #fff; font-size: 13px; font-weight: 500; letter-spacing: .04em; line-height: 16px; }
+.oled-thermal-time { position: absolute; right: 12px; top: 8px; height: 16px; display: flex; align-items: center; gap: 4px; line-height: 16px; }
+.oled-thermal-time strong { color: #fff; font-size: 13.5px; font-weight: 500; }
+.oled-thermal-time > span { color: #8a8a8a; font-size: 12px; font-weight: 400; }
+.oled-thermal-progress { position: absolute; left: 12px; top: 30px; width: 424px; height: 4px; overflow: hidden; border-radius: 2px; background: #2e2e2e; }
+.oled-thermal-progress > div { height: 100%; background: #fff; }
+.oled-thermal-hint { position: absolute; left: 12px; top: 39px; width: 424px; height: 14px; color: #bdbdbd; font-size: 11px; font-weight: 500; letter-spacing: .04em; line-height: 14px; }
+.oled-thermal-strip.is-compact .oled-thermal-heading { top: 7px; height: 14px; }
+.oled-thermal-strip.is-compact .oled-thermal-title { font-size: 12px; line-height: 14px; }
+.oled-thermal-strip.is-compact .oled-thermal-time { top: 7px; }
+.oled-thermal-strip.is-compact .oled-thermal-progress { top: 25px; }
+.oled-thermal-strip.is-steam .oled-thermal-progress { top: 32px; }
+
+.oled-button,
+.oled-start-button { gap: 8px; border: 1px solid #636363; border-radius: 8px; font-size: 14px; font-weight: 500; letter-spacing: .05em; }
+.oled-start-button { font-size: 14px; font-weight: 500; letter-spacing: .05em; }
+.oled-button.is-focused,
+.oled-start-button.is-focused { border: 1.5px solid #fff; background: #1a1a1a; }
+.oled-start-button.is-locked { border-style: dashed; border-color: #636363; color: #bdbdbd; }
+.oled-start-button.is-locked.is-focused { border: 1.5px dashed #fff; }
+.oled-button.is-disabled { border-style: dashed; border-color: #3a3a3a; color: #767676; }
+.oled-progress-track { background: #2e2e2e; }
+
+.oled-value-row-label { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; letter-spacing: .03em; }
+.oled-value-row-value { font-size: 18px; font-weight: 500; }
+.oled-value-row-unit { font-size: 14px; }
+.oled-value-row-hint { color: #8a8a8a; font-size: 11px; font-weight: 400; letter-spacing: .01em; }
+.oled-brew-setup.is-simple .oled-value-row-label { font-size: 16px; }
+.oled-brew-setup.is-simple .oled-value-row-value { font-size: 22px; }
+.oled-brew-setup.is-simple .oled-value-row-unit { font-size: 14px; }
+
+.oled-result-grid { row-gap: 14px; column-gap: 4px; }
+.oled-result-col-head { border-bottom-color: #2e2e2e; color: #8a8a8a; font-size: 10px; }
+.oled-result-row-head { color: #8a8a8a; font-size: 10px; }
+.oled-result-cell.is-actual { color: #8a8a8a; font-size: 18px; font-weight: 400; }
+.oled-result-cell.is-actual.is-deviation { color: #fff; font-weight: 600; }
+.oled-result-cell.is-target { color: #8a8a8a; font-size: 14px; font-weight: 400; }
+.oled-simple-result-title { position: absolute; left: 16px; top: 39px; width: 448px; color: #bdbdbd; font-size: 15px; font-weight: 600; letter-spacing: .06em; text-align: center; }
+.oled-simple-metric { text-align: center; }
+.oled-simple-metric-label { display: flex; align-items: center; justify-content: center; gap: 5px; color: #8a8a8a; font-size: 13px; font-weight: 500; letter-spacing: .05em; }
+.oled-simple-metric strong { display: block; margin-top: 13px; color: #fff; font-size: 32px; font-weight: 500; line-height: 40px; }
+.oled-simple-metric-target { display: flex; align-items: baseline; justify-content: center; gap: 3px; margin-top: 12px; color: #8a8a8a; font-size: 12px; font-weight: 400; }
+.oled-simple-result-divider { position: absolute; left: 240px; top: 70px; width: 1px; height: 112px; background: #2e2e2e; }
+
+.oled-steam-status { font-size: 16px; font-weight: 500; letter-spacing: .06em; }
+.oled-steam-timer { color: #fff; font-size: 38px; font-weight: 500; line-height: 46px; text-align: center; }
+.oled-flush-subtitle { color: #bdbdbd; font-size: 12px; font-weight: 500; letter-spacing: .03em; line-height: 16px; text-align: center; }
+.oled-flush-readout { color: #fff; font-size: 24px; font-weight: 500; text-align: center; }
+.oled-brew-stop { position: absolute; left: 16px; top: 44px; color: #fff; }
+
+.oled-settings-counter { position: absolute; right: 16px; top: 44px; height: 14px; color: #8a8a8a; font-size: 11px; font-weight: 500; letter-spacing: .06em; line-height: 14px; }
+.oled-settings-viewport { position: absolute; inset: 0; overflow: hidden; }
+.oled-settings-list { position: absolute; inset: 0; }
+.oled-settings-row { gap: 12px; padding: 0 14px; border: 1.5px solid transparent; background: #141414; color: #bdbdbd; }
+.oled-settings-row.is-focused { border-color: #fff; background: #1a1a1a; color: #fff; }
+.oled-settings-text { gap: 4px; margin-left: 0; }
+.oled-settings-label { font-size: 14.5px; font-weight: 500; letter-spacing: .04em; }
+.oled-settings-row.is-focused .oled-settings-label { font-weight: 600; }
+.oled-settings-subtitle,
+.oled-settings-row.is-focused .oled-settings-subtitle { color: #8a8a8a; font-size: 11.5px; font-weight: 400; letter-spacing: .01em; }
+.oled-settings-value { font-size: 14px; }
+.oled-settings-row > .oled-toggle-pill { width: 48px; height: 26px; border-color: #636363; border-radius: 9px; font-size: 12px; }
+.oled-mode-pill { width: 68px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #8a8a8a; border-radius: 6px; color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; }
+.oled-settings-scroll-track { position: absolute; left: 464px; top: 70px; width: 2px; height: 188px; border-radius: 1px; background: #2e2e2e; }
+.oled-settings-scroll-thumb { width: 2px; height: 112px; border-radius: 1px; background: #bdbdbd; }
+
+.oled-tutorial-heading { color: #bdbdbd; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; line-height: 12px; text-align: center; }
+.oled-tutorial-instruction { display: flex; flex-direction: column; align-items: center; color: #fff; }
+.oled-tutorial-instruction strong { margin-top: 6px; font-size: 14px; font-weight: 600; letter-spacing: .07em; line-height: 18px; }
+.oled-tutorial-instruction > span { margin-top: 2px; color: #8a8a8a; font-size: 10.5px; font-weight: 500; letter-spacing: .09em; line-height: 14px; }
+.oled-tutorial-divider,
+.oled-tutorial-rule { background: #2e2e2e; }
+.oled-onboarding-mode { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px solid #636363; border-radius: 8px; color: #8a8a8a; }
+.oled-onboarding-mode.is-selected { border: 1.5px solid #fff; background: #1a1a1a; color: #fff; }
+.oled-onboarding-mode strong { font-size: 13.5px; font-weight: 600; letter-spacing: .07em; line-height: 1; }
+.oled-onboarding-mode span { color: #8a8a8a; font-size: 10.5px; font-weight: 500; letter-spacing: .02em; line-height: 1; }
+.oled-onboarding-mode.is-selected span { color: #bdbdbd; }
+.oled-onboarding-footer { color: #8a8a8a; font-size: 10px; font-weight: 500; letter-spacing: .09em; line-height: 14px; text-align: center; }
+
+.oled-hold-home-overlay { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; pointer-events: none; background: rgba(0,0,0,.86); backdrop-filter: blur(1.5px); }
+.oled-hold-home-center { position: absolute; left: 192px; top: 88px; width: 96px; height: 124px; opacity: 1; transform: scale(1); transform-origin: center 48px; transition: opacity 140ms cubic-bezier(0.23,1,0.32,1), transform 140ms cubic-bezier(0.23,1,0.32,1); }
+@starting-style { .oled-hold-home-center { opacity: 0; transform: scale(.95); } }
+.oled-hold-home-center > span { position: absolute; left: 0; top: 100px; width: 96px; color: #fff; font-size: 11px; font-weight: 500; letter-spacing: .09em; text-align: center; }
+.oled-hold-home-overlay.is-exiting .oled-hold-home-center { opacity: 0; transform: scale(.97); transition-duration: 180ms; }
+.oled-hold-home-overlay [data-testid="hold-home-oled-ring"].is-unwinding { transition: stroke-dashoffset 180ms linear; }
+.oled-hold-home-overlay.is-exiting { opacity: 0; transition: opacity 180ms cubic-bezier(0.23,1,0.32,1); }
+
+.oled-descale-track { position: absolute; left: 125px; top: 39px; width: 230px; height: 38px; }
+.oled-descale-stage { position: absolute; top: 0; width: 20px; height: 38px; color: #636363; }
+.oled-descale-stage:nth-child(1) { left: 0; }
+.oled-descale-stage:nth-child(2) { left: 70px; }
+.oled-descale-stage:nth-child(3) { left: 140px; }
+.oled-descale-stage:nth-child(4) { left: 210px; }
+.oled-descale-node { position: relative; z-index: 1; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border: 1px solid currentColor; border-radius: 50%; background: #000; font-size: 11px; font-weight: 500; }
+.oled-descale-stage-label { display: block; margin-top: 3px; width: 20px; font-size: 10px; font-weight: 500; letter-spacing: .04em; text-align: center; }
+.oled-descale-connector { position: absolute; left: -50px; top: 9px; width: 50px; height: 1px; background: #636363; }
+.oled-descale-stage.is-current { color: #fff; }
+.oled-descale-stage.is-current .oled-descale-node { background: #fff; color: #000; }
+.oled-descale-stage.is-done { color: #bdbdbd; }
+.oled-descale-track-divider { position: absolute; left: 16px; top: 84px; width: 448px; height: 1px; background: #2e2e2e; }
+.oled-descale-step .oled-message-title { top: 148px; color: #fff; font-size: 16px; font-weight: 500; line-height: 22px; }
+.oled-descale-next { position: absolute; left: 16px; top: 174px; width: 448px; color: #8a8a8a; font-size: 11px; font-weight: 500; letter-spacing: .04em; line-height: 16px; text-align: center; }
+.oled-descale-step[data-descale-step="3"] .oled-message-title { top: 140px; }
+.oled-descale-step[data-descale-step="3"] .oled-descale-next { top: 220px; }
+.oled-descale-countdown { color: #fff; font-size: 26px; font-weight: 500; line-height: 32px; text-align: center; }
+.oled-descale-complete .oled-message-title { top: 151px; font-size: 16px; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .oled-hold-home-center { transform: none; transition: opacity 140ms linear; }
+  @starting-style { .oled-hold-home-center { transform: none; } }
+  .oled-hold-home-overlay.is-exiting .oled-hold-home-center { transform: none; transition: opacity 180ms linear; }
+  .oled-settings-list,
+  .oled-settings-scroll-thumb { transition: none; }
+}
